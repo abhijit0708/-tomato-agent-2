@@ -1,21 +1,31 @@
 @echo off
 title Agri Super Agent
+
+cd /d "%~dp0"
+
 echo ========================================
-echo   Agricultural Super AI Agent
-echo   Starting...
+echo    Agricultural Super AI Agent
 echo ========================================
+
+if not exist "venv\Scripts\python.exe" (
+    echo Creating virtual environment...
+    python -m venv venv
+)
+
+echo Installing dependencies...
+
+venv\Scripts\python.exe -m pip install -r requirements.txt
+
+if errorlevel 1 (
+    echo Installation failed!
+    pause
+    exit /b 1
+)
+
+echo.
+echo Starting Agricultural Super AI Agent...
 echo.
 
-REM Try system Python first, then venv
-where python >nul 2>&1
-if %ERRORLEVEL% == 0 (
-    echo [OK] Using system Python
-    pip install -q streamlit requests pillow streamlit-folium folium geopy matplotlib pandas python-dateutil 2>nul
-    python -m streamlit run app.py --server.port 8501
-) else if exist .venv\Scripts\python.exe (
-    echo [OK] Using virtual environment
-    .venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
-) else (
-    echo [ERROR] Python not found! Install Python from https://python.org
-    pause
-)
+venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+
+pause
