@@ -1469,7 +1469,7 @@ def contact_page():
     st.markdown(
         f"""
         **{t('AI Farm Agent Team')}**  
-        {t('Email')}: hireom07@gmail.com  
+        {t('Email')}: abhipatil120708@gmail.com 
         {t('Services')}: {t('Vision, Climate, Soil, Water, Market, Execution')}  
         """
     )
