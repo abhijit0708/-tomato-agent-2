@@ -21,7 +21,7 @@ from geopy.distance import geodesic
 # ================= CONFIG ================= #
 # Paste your API keys directly below. No secrets.toml or environment variables needed.
 # Keep this file private and do not commit it to a public GitHub repository.
-NVIDIA_API_KEY = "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"
+NVIDIA_API_KEY = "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"
 SARVAM_API_KEY = "sk_w2ff5un8_NwCt6eC0gfgjKezrySpjUCKn"  # Optional: used for translation
 NVIDIA_API_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 REASONING_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
